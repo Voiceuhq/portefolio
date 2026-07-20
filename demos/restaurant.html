@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Basilic — Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#2E3625;
+    --surface:#3A4530;
+    --mustard:#D9A441;
+    --cream:#F4EFE3;
+    --muted:#C4C7B4;
+    --line:rgba(244,239,227,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--cream); font-family:'Karla',sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{font-family:'Fraunces', serif;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  header{padding:24px 0; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:50;}
+  nav{display:flex; justify-content:space-between; align-items:center;}
+  .brand{font-family:'Fraunces'; font-weight:700; font-size:1.4rem; display:flex; align-items:center; gap:10px;}
+  .brand::before{content:"✦"; color:var(--mustard); font-size:1rem;}
+  .navlinks{display:flex; gap:28px; font-size:.86rem; color:var(--muted);}
+  .nav-right{display:flex; align-items:center; gap:16px;}
+  .btn{background:var(--mustard); color:#2E3625; padding:10px 20px; border-radius:100px; font-size:.82rem; font-weight:700;}
+  .btn-outline{border:1px solid var(--cream); padding:10px 20px; border-radius:100px; font-size:.82rem; font-weight:700;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--cream); border-radius:2px; transition:transform .25s ease, opacity .25s ease;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  @media(max-width:700px){
+    .navlinks{
+      position:fixed; top:71px; left:0; right:0; z-index:49; background:var(--surface);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:220px;}
+    .navlinks a{padding:16px 24px; border-bottom:1px solid var(--line);}
+    .nav-toggle{display:flex;}
+    .nav-right .btn{display:none;}
+  }
+
+  .hero{padding:90px 0; text-align:center;}
+  .hero .eyebrow{color:var(--mustard); font-size:.82rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:20px; display:block;}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem); font-weight:700; line-height:1.05; margin:0 auto 24px; max-width:14ch;}
+  .hero p{color:var(--muted); max-width:48ch; margin:0 auto 34px; font-size:1.05rem;}
+  .hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  .strip{
+    display:flex; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .strip div{flex:1; aspect-ratio:1/1; background:linear-gradient(160deg,#4a5638,#232b1c); border-right:1px solid var(--line);}
+  .strip div:last-child{border-right:0;}
+
+  .section{padding:90px 0;}
+  .label{color:var(--mustard); font-size:.82rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:16px; display:block;}
+  .section h2{font-size:clamp(1.9rem,3.4vw,2.7rem); font-weight:700; margin-bottom:16px;}
+  .intro{color:var(--muted); max-width:52ch; margin-bottom:50px;}
+
+  .menu{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  @media(max-width:760px){.menu{grid-template-columns:1fr;}}
+  .menu-cat h3{font-family:'Fraunces'; font-size:1.3rem; color:var(--mustard); margin-bottom:20px; font-weight:500;}
+  .menu-item{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px dashed var(--line);}
+  .menu-item .name{font-weight:700;}
+  .menu-item .desc{color:var(--muted); font-size:.85rem; display:block; margin-top:2px; font-weight:400;}
+  .menu-item .price{font-family:'Fraunces'; color:var(--mustard); white-space:nowrap;}
+
+  .quote{
+    text-align:center; padding:100px 24px; background:var(--surface);
+  }
+  .quote p{font-family:'Fraunces'; font-weight:500; font-style:italic; font-size:clamp(1.4rem,2.6vw,2.1rem); max-width:36ch; margin:0 auto 20px; line-height:1.4;}
+  .quote span{color:var(--muted); font-size:.85rem; letter-spacing:.06em; text-transform:uppercase;}
+
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  .info-row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:.92rem;}
+  .info-row span:first-child{color:var(--muted);}
+  .book-card{background:var(--surface); border:1px solid var(--line); padding:36px; border-radius:12px;}
+  .book-card h3{margin-bottom:8px; font-weight:700;}
+  .book-card p{color:var(--muted); font-size:.9rem; margin-bottom:24px;}
+
+  footer{padding:34px 0; text-align:center; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Le Basilic</div>
+      <div class="navlinks" id="navLinks">
+        <a href="#menu">Menu</a>
+        <a href="#ambiance">Ambiance</a>
+        <a href="#contact">Réserver</a>
+      </div>
+      <div class="nav-right">
+        <a href="#contact" class="btn">Réserver une table</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="eyebrow">Cuisine méditerranéenne · fait maison</span>
+  <h1>Une table simple, généreuse et sincère.</h1>
+  <p>Le Basilic, c'est une cuisine de saison inspirée du sud, pensée pour être partagée. Produits frais, recettes familiales, ambiance chaleureuse.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn">Réserver une table</a>
+    <a href="#menu" class="btn-outline">Voir le menu</a>
+  </div>
+</section>
+
+<div class="strip"><div></div><div></div><div></div><div></div><div></div></div>
+
+<section class="section" id="menu">
+  <div class="wrap">
+    <span class="label">Notre carte</span>
+    <h2>Le menu du moment</h2>
+    <p class="intro">Une sélection qui change au fil des saisons, toujours cuisinée le jour même.</p>
+    <div class="menu">
+      <div class="menu-cat">
+        <h3>Entrées</h3>
+        <div class="menu-item"><div><span class="name">Burrata & tomates anciennes</span><span class="desc">Huile d'olive, basilic frais</span></div><span class="price">11€</span></div>
+        <div class="menu-item"><div><span class="name">Velouté de courgette</span><span class="desc">Menthe, croûtons maison</span></div><span class="price">9€</span></div>
+        <div class="menu-item"><div><span class="name">Carpaccio de bœuf</span><span class="desc">Parmesan, roquette</span></div><span class="price">13€</span></div>
+      </div>
+      <div class="menu-cat">
+        <h3>Plats</h3>
+        <div class="menu-item"><div><span class="name">Risotto aux champignons</span><span class="desc">Parmesan affiné 18 mois</span></div><span class="price">18€</span></div>
+        <div class="menu-item"><div><span class="name">Loup grillé</span><span class="desc">Légumes de saison, citron</span></div><span class="price">24€</span></div>
+        <div class="menu-item"><div><span class="name">Aubergines confites</span><span class="desc">Recette végétarienne signature</span></div><span class="price">17€</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote" id="ambiance">
+  <p>"Une adresse discrète mais qui mérite le détour. On sent que chaque plat est préparé avec soin."</p>
+  <span>Client régulier</span>
+</div>
+
+<section class="section" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="label">Infos pratiques</span>
+      <h2>Nous trouver</h2>
+      <div class="info-row"><span>Adresse</span><span>8 rue du Marché, 69001 Lyon</span></div>
+      <div class="info-row"><span>Téléphone</span><span>04 78 12 34 56</span></div>
+      <div class="info-row"><span>Horaires</span><span>Mer–Dim · 12h–14h30 / 19h–22h30</span></div>
+      <div class="info-row"><span>Instagram</span><span>@lebasilic.resto</span></div>
+    </div>
+    <div class="book-card">
+      <h3>Réserver une table</h3>
+      <p>Réservation recommandée le week-end. Réponse rapide par téléphone ou message.</p>
+      <a href="#" class="btn">Réserver maintenant</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Le Basilic — Tous droits réservés</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+</script>
+
+</body>
+</html>

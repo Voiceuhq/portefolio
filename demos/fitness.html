@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forge Fitness — Salle de sport</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121212;
+    --surface:#1B1B1B;
+    --coral:#FF5A3C;
+    --blue:#3CC8FF;
+    --text:#F2F2F0;
+    --muted:#9A9A96;
+    --line:rgba(242,242,240,.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Archivo',sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  h1,h2,h3{font-family:'Archivo Black', sans-serif; text-transform:uppercase; letter-spacing:-0.01em;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  header{padding:22px 0; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:50;}
+  nav{display:flex; justify-content:space-between; align-items:center;}
+  .brand{font-family:'Archivo Black'; font-size:1.3rem; text-transform:uppercase;}
+  .brand span{color:var(--coral);}
+  .navlinks{display:flex; gap:28px; font-size:.85rem; color:var(--muted); text-transform:uppercase; letter-spacing:.03em;}
+  .nav-right{display:flex; align-items:center; gap:16px;}
+  .btn{background:var(--coral); color:#121212; padding:11px 22px; font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:6px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--text); border-radius:2px; transition:transform .25s ease, opacity .25s ease;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  @media(max-width:700px){
+    .navlinks{
+      position:fixed; top:69px; left:0; right:0; z-index:49; background:var(--surface);
+      flex-direction:column; gap:0; border-bottom:1px solid var(--line);
+      max-height:0; overflow:hidden; transition:max-height .3s ease;
+    }
+    .navlinks.open{max-height:220px;}
+    .navlinks a{padding:16px 24px; border-bottom:1px solid var(--line);}
+    .nav-toggle{display:flex;}
+    .nav-right .btn{display:none;}
+  }
+
+  .hero{padding:100px 0 80px; position:relative; overflow:hidden;}
+  .hero::before{
+    content:""; position:absolute; top:-100px; right:-120px; width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,90,60,.22), transparent 70%);
+  }
+  .hero .eyebrow{color:var(--coral); font-size:.82rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:22px; display:block;}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.4rem); line-height:.98; margin-bottom:26px;}
+  .hero h1 span{color:var(--coral);}
+  .hero p{color:var(--muted); max-width:46ch; margin-bottom:34px; font-size:1.05rem;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn-outline{border:2px solid var(--text); padding:11px 22px; font-weight:700; font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);}
+
+  .stats-strip{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  @media(max-width:700px){.stats-strip{grid-template-columns:repeat(2,1fr);}}
+  .stat{padding:32px 20px; text-align:center; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:0;}
+  .stat .num{font-family:'Archivo Black'; font-size:2.2rem; color:var(--coral);}
+  .stat .label{color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; margin-top:6px;}
+
+  .section{padding:90px 0;}
+  .label{color:var(--coral); font-size:.82rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:16px; display:block;}
+  .section h2{font-size:clamp(2rem,3.6vw,3rem); margin-bottom:16px;}
+  .intro{color:var(--muted); max-width:52ch; margin-bottom:50px;}
+
+  .courses{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media(max-width:760px){.courses{grid-template-columns:1fr;}}
+  .course{background:var(--bg); padding:32px 26px;}
+  .course .tag{color:var(--blue); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700;}
+  .course h3{font-family:'Archivo'; font-weight:900; font-size:1.15rem; text-transform:none; margin:10px 0 8px;}
+  .course p{color:var(--muted); font-size:.88rem;}
+
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media(max-width:760px){.plans{grid-template-columns:1fr;}}
+  .plan{background:var(--surface); border:1px solid var(--line); padding:32px 26px;}
+  .plan.highlight{border-color:var(--coral); position:relative;}
+  .plan h3{font-family:'Archivo'; font-weight:900; text-transform:none; font-size:1.1rem; margin-bottom:6px;}
+  .plan .price{font-family:'Archivo Black'; font-size:2rem; margin:14px 0;}
+  .plan .price small{font-family:'Archivo'; font-size:.8rem; color:var(--muted); text-transform:none;}
+  .plan ul{list-style:none; margin:20px 0; color:var(--muted); font-size:.88rem;}
+  .plan li{padding:8px 0; border-top:1px solid var(--line);}
+
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr;}}
+  .info-row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-size:.92rem;}
+  .info-row span:first-child{color:var(--muted); text-transform:uppercase; font-size:.78rem; letter-spacing:.05em;}
+  .cta-card{background:var(--surface); border:1px solid var(--line); padding:36px;}
+  .cta-card h3{font-size:1.2rem; margin-bottom:8px;}
+  .cta-card p{color:var(--muted); font-size:.9rem; margin-bottom:24px; text-transform:none;}
+
+  footer{padding:34px 0; text-align:center; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); text-transform:uppercase; letter-spacing:.04em;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="brand">FORGE <span>FITNESS</span></div>
+      <div class="navlinks" id="navLinks">
+        <a href="#cours">Cours</a>
+        <a href="#tarifs">Abonnements</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <a href="#tarifs" class="btn">S'abonner</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <span class="eyebrow">Salle de sport · Coaching & musculation</span>
+  <h1>Dépasse tes <span>limites.</span></h1>
+  <p>Musculation, cross-training et cours collectifs dans un espace pensé pour la performance. Coachs certifiés, matériel premium, communauté motivante.</p>
+  <div class="hero-actions">
+    <a href="#tarifs" class="btn">Voir les abonnements</a>
+    <a href="#cours" class="btn-outline">Découvrir les cours</a>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat"><div class="num">850+</div><div class="label">Membres actifs</div></div>
+  <div class="stat"><div class="num">24/7</div><div class="label">Accès salle</div></div>
+  <div class="stat"><div class="num">12</div><div class="label">Coachs certifiés</div></div>
+  <div class="stat"><div class="num">30+</div><div class="label">Cours par semaine</div></div>
+</div>
+
+<section class="section" id="cours">
+  <div class="wrap">
+    <span class="label">Programmes</span>
+    <h2>Nos cours collectifs</h2>
+    <p class="intro">Des séances encadrées pour tous les niveaux, du débutant à l'athlète confirmé.</p>
+    <div class="courses">
+      <div class="course"><span class="tag">Intensité haute</span><h3>Cross-Training</h3><p>Cardio, force et explosivité dans des séances chronométrées.</p></div>
+      <div class="course"><span class="tag">Force</span><h3>Musculation guidée</h3><p>Programmes personnalisés avec suivi de progression.</p></div>
+      <div class="course"><span class="tag">Récupération</span><h3>Mobilité & stretching</h3><p>Séances douces pour la récupération et la souplesse.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tarifs" style="border-top:1px solid var(--line);">
+  <div class="wrap">
+    <span class="label">Abonnements</span>
+    <h2>Choisis ta formule</h2>
+    <p class="intro">Sans engagement, résiliable à tout moment.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Essentiel</h3>
+        <div class="price">29€ <small>/mois</small></div>
+        <ul><li>Accès salle 7h–22h</li><li>Vestiaires & douches</li><li>1 cours collectif / semaine</li></ul>
+        <a href="#" class="btn-outline">Choisir</a>
+      </div>
+      <div class="plan highlight">
+        <h3>Performance</h3>
+        <div class="price">49€ <small>/mois</small></div>
+        <ul><li>Accès 24/7</li><li>Cours illimités</li><li>1 bilan coaching / mois</li></ul>
+        <a href="#" class="btn">Choisir</a>
+      </div>
+      <div class="plan">
+        <h3>Elite</h3>
+        <div class="price">79€ <small>/mois</small></div>
+        <ul><li>Accès 24/7</li><li>Coaching individuel hebdo</li><li>Suivi nutrition inclus</li></ul>
+        <a href="#" class="btn-outline">Choisir</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="border-top:1px solid var(--line);">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="label">Infos pratiques</span>
+      <h2>Rejoins-nous</h2>
+      <div class="info-row"><span>Adresse</span><span>44 avenue de la Forge, 33000 Bordeaux</span></div>
+      <div class="info-row"><span>Téléphone</span><span>05 56 78 90 12</span></div>
+      <div class="info-row"><span>Accès</span><span>24h/24, 7j/7</span></div>
+      <div class="info-row"><span>Instagram</span><span>@forge.fitness</span></div>
+    </div>
+    <div class="cta-card">
+      <h3>Séance d'essai gratuite</h3>
+      <p style="text-transform:none;">Viens tester la salle et rencontrer un coach, sans engagement.</p>
+      <a href="#" class="btn">Réserver ma séance</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Forge Fitness — Tous droits réservés</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  }));
+</script>
+
+</body>
+</html>
